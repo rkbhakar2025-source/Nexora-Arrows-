@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- गहरा नीला बैकग्राउंड -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141937"/>
+      <stop offset="100%" stop-color="#0B0E20"/>
+    </linearGradient>
+    <!-- प्रीमियम गोल्डन एरो टिप ग्रेडिएंट -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="45%" stop-color="#F5B942"/>
+      <stop offset="100%" stop-color="#D4911F"/>
+    </linearGradient>
+    <!-- हल्की चमक और गहराई -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#040610" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- पूरा सॉलिड डार्क ब्लू बैकग्राउंड -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+
+  <!-- बीच में बड़ा घूमकर बाहर निकलता हुआ सफेद + गोल्डन एरो -->
+  <g filter="url(#softShadow)">
+    <!-- सफेद घुमावदार शरीर (L-shape escape curve) -->
+    <path d="M 142 368 L 142 252 C 142 184 186 144 256 144 L 306 144"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="64"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+    <!-- हल्का गोल्डन हाईलाइट एरो के अंदर की तरफ -->
+    <path d="M 218 144 L 306 144"
+          fill="none"
+          stroke="url(#goldGrad)"
+          stroke-width="64"
+          stroke-linecap="round"/>
+    <!-- बड़ा साफ गोल्डन एरोहेड जो बाहर की ओर निकल रहा है -->
+    <path d="M 278 62 L 414 144 L 278 226 C 266 233 252 225 252 211 L 252 77 C 252 63 266 55 278 62 Z"
+          fill="url(#goldGrad)"/>
+  </g>
+</svg>

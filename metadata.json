@@ -1,0 +1,6 @@
+{
+  "name": "Nexora Arrows",
+  "description": "An offline-ready arrow escape logic puzzle PWA with 1000 reverse-generated solvable levels, boss stages, Hindi/English support, and procedural Web Audio sound.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
