@@ -23,6 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
+  <!-- ऑफलाइन PWA मैनेजर (sw.js रजिस्ट्रेशन, कैशिंग और ऑटो-अपडेट) -->
+  <script src="./offline.js?v=1.4.11" defer></script>
+
   <style>
     /* =====================================================================
        1. प्रीमियम डिज़ाइन टोकन (वेलवेट डार्क नेवी + मशीन्ड गोल्ड थीम)
@@ -766,6 +769,7 @@
     .home-secondary-row button .svg-icon {
       width: 19px;
       height: 19px;
+      flex-shrink: 0;
     }
 
     .home-secondary-row button:hover:not(:disabled) {
@@ -2097,14 +2101,6 @@
               </svg>
               <span data-i18n="shopBtn">Shop</span>
             </button>
-
-            <button class="btn-secondary" id="btn-install-home" style="display:none">
-              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
-                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-              </svg>
-              <span data-i18n="installBtn">Install</span>
-            </button>
           </div>
         </div>
       </div>
@@ -2443,43 +2439,8 @@
       </div>
 
       <div class="modal-actions">
-        <button class="btn-secondary" id="btn-install-settings" style="display:none;width:100%">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
-            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-          </svg>
-          <span data-i18n="installAppBtn">Install App</span>
-        </button>
         <button class="btn-danger-soft" id="btn-reset-progress" data-i18n="resetBtn">Reset Progress</button>
       </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       मोडल 5: iOS Safari इंस्टॉल गाइड
-       ===================================================================== -->
-  <div class="modal-backdrop" id="modal-ios" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3 class="modal-title" style="font-size:20px" data-i18n="iosTitle">Install on iPhone / iPad</h3>
-      <p class="modal-desc" style="text-align:left" id="ios-steps">
-        1. Tap the Share button in Safari toolbar.<br>
-        2. Scroll down and tap Add to Home Screen.
-      </p>
-      <button class="btn-primary" style="width:100%" id="btn-close-ios" data-i18n="doneBtn">Got it</button>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       मोडल 5B: Android / Desktop मैनुअल इंस्टॉल गाइड (जब ब्राउज़र प्रॉम्प्ट न दे)
-       ===================================================================== -->
-  <div class="modal-backdrop" id="modal-install-help" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <h3 class="modal-title" style="font-size:20px" data-i18n="installHelpTitle">Install as App</h3>
-      <p class="modal-desc" style="text-align:left" id="install-help-steps">
-        1. Open this game directly in Chrome or Edge (not inside a preview frame).<br>
-        2. Tap the browser menu (⋮) and select Install app or Add to Home screen.
-      </p>
-      <button class="btn-primary" style="width:100%" id="btn-close-install-help" data-i18n="doneBtn">Got it</button>
     </div>
   </div>
 
@@ -2828,8 +2789,6 @@
           playLevel: (n) => `Play Level ${n}`,
           resumeLevel: (n) => `Continue Level ${n}`,
           levelsBtn: 'Levels',
-          installBtn: 'Install',
-          installAppBtn: 'Install App',
           homeHint: 'Tap an arrow whose path to the edge is clear to slide it out.',
           mapTitle: 'Levels 1–1000',
           tierEasy: 'Easy',
@@ -2884,11 +2843,6 @@
           hintActive: 'Tap the glowing golden arrow',
           dailyClaimed: '+100 Daily Coins added!',
           allComplete: 'All 1000 levels cleared!',
-          iosTitle: 'Install on iPhone / iPad',
-          iosSteps: '1. Tap the Share button in Safari toolbar.<br>2. Scroll down and tap Add to Home Screen.',
-          installHelpTitle: 'Install as App',
-          installHelpSteps: '1. Open this game directly in Chrome or Edge (outside preview frame).<br>2. Tap the browser menu and select Install app or Add to Home screen.',
-          appInstalledMsg: 'Nexora Arrows installed! Launch it from your home screen.',
           offlineBanner: 'Offline mode · Game ready',
           offlineToast: 'You are offline — the game still works smoothly!',
           onlineToast: 'Back online',
@@ -2926,8 +2880,6 @@
           playLevel: (n) => `लेवल ${n} खेलें`,
           resumeLevel: (n) => `लेवल ${n} जारी रखें`,
           levelsBtn: 'लेवल',
-          installBtn: 'इंस्टॉल',
-          installAppBtn: 'ऐप इंस्टॉल करें',
           homeHint: 'जिस एरो के आगे का रास्ता खाली हो, उस पर टैप करके बाहर निकालें।',
           mapTitle: 'लेवल 1–1000',
           tierEasy: 'आसान',
@@ -2982,11 +2934,6 @@
           hintActive: 'चमकते हुए गोल्डन एरो पर टैप करें',
           dailyClaimed: '+100 डेली कॉइन्स मिल गए!',
           allComplete: 'सभी 1000 लेवल पूरे!',
-          iosTitle: 'iPhone / iPad पर इंस्टॉल करें',
-          iosSteps: '1. Safari में नीचे Share बटन दबाएं।<br>2. Add to Home Screen चुनें।',
-          installHelpTitle: 'ऐप के रूप में इंस्टॉल करें',
-          installHelpSteps: '1. गेम को सीधे Chrome या Edge ब्राउज़र में खोलें।<br>2. ब्राउज़र मेन्यू (⋮) दबाकर Install app या Add to Home screen चुनें।',
-          appInstalledMsg: 'Nexora Arrows इंस्टॉल हो गया! अब होम स्क्रीन से खोलें।',
           offlineBanner: 'ऑफलाइन मोड · गेम चालू है',
           offlineToast: 'इंटरनेट बंद है — गेम बिना इंटरनेट भी चलेगा!',
           onlineToast: 'इंटरनेट वापस जुड़ गया',
@@ -3842,10 +3789,6 @@
         toggleVibe: document.getElementById('toggle-vibe'),
         toggleMusic: document.getElementById('toggle-music'),
         btnReset: document.getElementById('btn-reset-progress'),
-        btnInstallHome: document.getElementById('btn-install-home'),
-        btnInstallSettings: document.getElementById('btn-install-settings'),
-        iosSteps: document.getElementById('ios-steps'),
-        installHelpSteps: document.getElementById('install-help-steps'),
         offlineBanner: document.getElementById('offline-banner'),
         metaThemeColor: document.getElementById('meta-theme-color')
       };
@@ -4203,8 +4146,6 @@
           const key = node.getAttribute('data-i18n');
           if (typeof I18N[save.settings.lang][key] === 'string') node.textContent = I18N[save.settings.lang][key];
         });
-        el.iosSteps.innerHTML = t('iosSteps');
-        if (el.installHelpSteps) el.installHelpSteps.innerHTML = t('installHelpSteps');
         document.querySelectorAll('.lang-opt').forEach((b) => b.classList.toggle('active', b.dataset.lang === save.settings.lang));
         el.pauseSkipCost.textContent = String(SKIP_COST);
         el.failSkipCost.textContent = String(SKIP_COST);
@@ -5467,26 +5408,10 @@
       }
 
       // =====================================================================
-      // 12. PWA इंस्टॉल, ऑफलाइन स्टेटस और सर्विस वर्कर रजिस्ट्रेशन
+      // 12. ऑफलाइन स्टेटस और सर्विस वर्कर रजिस्ट्रेशन
       // =====================================================================
-      let deferredInstallPrompt = null;
-      const standaloneMQ = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
-      let isInstalled = Boolean((standaloneMQ && standaloneMQ.matches) || window.navigator.standalone === true);
-      const isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-      function updateInstallButtons() {
-        if (isInstalled) {
-          el.btnInstallHome.style.display = 'none';
-          el.btnInstallSettings.style.display = 'none';
-          return;
-        }
-        const canShowHome = !!deferredInstallPrompt || isIOS;
-        el.btnInstallHome.style.display = canShowHome ? 'inline-flex' : 'none';
-        el.btnInstallSettings.style.display = 'inline-flex';
-      }
-
       function syncOnlineUI(notify) {
-        const online = typeof navigator.onLine === 'boolean' ? navigator.onLine : true;
+        const online = window.NexoraOffline ? window.NexoraOffline.isOnline() : (typeof navigator.onLine === 'boolean' ? navigator.onLine : true);
         if (el.offlineBanner) el.offlineBanner.classList.toggle('show', !online);
         if (notify) showToast(online ? t('onlineToast') : t('offlineToast'));
       }
@@ -5494,64 +5419,7 @@
       window.addEventListener('online', () => syncOnlineUI(true));
       window.addEventListener('offline', () => syncOnlineUI(true));
 
-      if (standaloneMQ && typeof standaloneMQ.addEventListener === 'function') {
-        standaloneMQ.addEventListener('change', (ev) => {
-          if (ev.matches) { isInstalled = true; updateInstallButtons(); }
-        });
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        updateInstallButtons();
-      });
-      window.addEventListener('appinstalled', () => {
-        isInstalled = true;
-        deferredInstallPrompt = null;
-        closeModal('modal-ios');
-        closeModal('modal-install-help');
-        updateInstallButtons();
-        showToast(t('appInstalledMsg'));
-      });
-
-      async function handleInstallClick() {
-        AudioFX.unlock();
-        AudioFX.click();
-        if (deferredInstallPrompt) {
-          try {
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              isInstalled = true;
-            }
-          } catch (e) {}
-          deferredInstallPrompt = null;
-          updateInstallButtons();
-        } else if (isIOS) {
-          closeModal('modal-settings');
-          openModal('modal-ios');
-        } else {
-          closeModal('modal-settings');
-          openModal('modal-install-help');
-        }
-      }
-
-      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        let swReloading = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (hadController && !swReloading) {
-            swReloading = true;
-            window.location.reload();
-          }
-        });
-        window.addEventListener('load', () => {
-          navigator.serviceWorker
-            .register('./service-worker.js?v=1.4.8', { updateViaCache: 'none' })
-            .then((reg) => { reg.update().catch(() => {}); })
-            .catch(() => {});
-        });
-      }
+      // ऑफलाइन सर्विस वर्कर रजिस्ट्रेशन ./offline.js (sw.js v1.4.11) द्वारा संचालित होता है।
 
       // =====================================================================
       // 13. सारे बटन और कीबोर्ड इवेंट वायरिंग
@@ -5748,8 +5616,6 @@
 
       document.getElementById('btn-home-settings').addEventListener('click', () => { AudioFX.unlock(); AudioFX.click(); openModal('modal-settings'); });
       document.getElementById('btn-close-settings').addEventListener('click', () => { AudioFX.click(); closeModal('modal-settings'); });
-      document.getElementById('btn-close-ios').addEventListener('click', () => { AudioFX.click(); closeModal('modal-ios'); });
-      document.getElementById('btn-close-install-help').addEventListener('click', () => { AudioFX.click(); closeModal('modal-install-help'); });
 
       el.toggleSound.addEventListener('click', () => {
         save.settings.sound = !save.settings.sound; persistSave(); updateSettingsButtons();
@@ -5805,10 +5671,7 @@
         closeAllModals(); applyLanguage(); switchScreen('home'); showToast(t('resetDone'));
       });
 
-      el.btnInstallHome.addEventListener('click', handleInstallClick);
-      el.btnInstallSettings.addEventListener('click', handleInstallClick);
-
-      ['modal-pause', 'modal-settings', 'modal-ios', 'modal-install-help', 'modal-themes', 'modal-spin'].forEach((id) => {
+      ['modal-pause', 'modal-settings', 'modal-themes', 'modal-spin'].forEach((id) => {
         document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) closeModal(id); });
       });
 
@@ -5821,8 +5684,6 @@
           if (document.getElementById('modal-spin').classList.contains('open')) { closeModal('modal-spin'); return; }
           if (document.getElementById('modal-themes').classList.contains('open')) { closeModal('modal-themes'); return; }
           if (document.getElementById('modal-settings').classList.contains('open')) { closeModal('modal-settings'); return; }
-          if (document.getElementById('modal-ios').classList.contains('open')) { closeModal('modal-ios'); return; }
-          if (document.getElementById('modal-install-help').classList.contains('open')) { closeModal('modal-install-help'); return; }
           if (document.getElementById('modal-win').classList.contains('open') || document.getElementById('modal-fail').classList.contains('open')) return;
           if (state.screen === 'game') {
             if (state.removeMode) { setRemoveMode(false); return; }
@@ -5857,7 +5718,6 @@
       applyTheme(save.activeTheme, false);
       resizeCanvases();
       initBackground();
-      updateInstallButtons();
       syncOnlineUI(false);
       applyLanguage();
       // PWA लॉन्चर शॉर्टकट (?action=play या ?action=map)
