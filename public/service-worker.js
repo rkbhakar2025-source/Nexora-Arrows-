@@ -3,7 +3,7 @@
 // =========================================================================
 
 // कैश का नाम और वर्जन (अपडेट होने पर इसे बदलें)
-const CACHE_NAME = 'nexora-arrows-v1.2.0';
+const CACHE_NAME = 'nexora-arrows-v1.4.8';
 
 // वे सभी फाइलें जो ऑफलाइन चलाने के लिए सेव की जाएंगी (सिर्फ relative path ./)
 const ASSETS_TO_CACHE = [
@@ -33,6 +33,13 @@ self.addEventListener('install', (event) => {
   );
 });
 
+// ऐप से तुरंत अपडेट सक्रिय करने के लिए मैसेज हैंडलर
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 // एक्टिवेट इवेंट: पुराने वर्जन के बेकार कैश को हटाना
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -53,26 +60,32 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // सर्विस वर्कर फ़ाइल को खुद कैश न करें ताकि अपडेट हमेशा मिलें
+  if (url.pathname.endsWith('/service-worker.js')) return;
 
   const isHtmlRequest =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/');
 
-  // HTML पेज के लिए पहले नेटवर्क से ताज़ा फाइल लो, ऑफलाइन होने पर कैश दिखाओ
+  // HTML पेज के लिए पहले नेटवर्क से ताज़ा फाइल लो, ऑफलाइन होने पर कैश दिखाओ (शॉर्टकट query सहित)
   if (isHtmlRequest) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' })
         .then((networkRes) => {
-          if (networkRes && networkRes.ok) {
+          if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
             const clone = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put('./index.html', clone);
-            });
+            caches.open(CACHE_NAME)
+              .then((cache) => cache.put('./index.html', clone))
+              .catch(() => {});
           }
           return networkRes;
         })
-        .catch(() => caches.match('./index.html').then((c) => c || caches.match('./')))
+        .catch(() =>
+          caches.match('./index.html', { ignoreSearch: true })
+            .then((c) => c || caches.match('./', { ignoreSearch: true }))
+            .then((c) => c || new Response('Offline', { status: 503, statusText: 'Offline' }))
+        )
     );
     return;
   }
@@ -83,18 +96,15 @@ self.addEventListener('fetch', (event) => {
       if (cachedResponse) return cachedResponse;
 
       return fetch(event.request).then((networkResponse) => {
-        if (!networkResponse || networkResponse.status !== 200) {
+        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
           return networkResponse;
         }
         const clone = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, clone);
-        });
+        caches.open(CACHE_NAME)
+          .then((cache) => cache.put(event.request, clone))
+          .catch(() => {});
         return networkResponse;
-      }).catch(() => {
-        // ऑफलाइन फॉलबैक
-        return caches.match('./index.html');
-      });
+      }).catch(() => new Response('', { status: 404, statusText: 'Not Found' }));
     })
   );
 });
